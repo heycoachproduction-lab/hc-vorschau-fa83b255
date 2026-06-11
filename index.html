@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Hey Coach — Kurse: Research &amp; Plan · June 11</title>
+<style>
+  :root{--bg:#FBFAF6;--panel:#fff;--ink:#16263F;--soft:#5A6A82;--line:#E8E2D6;
+    --gold:#B8893B;--navy:#13243F;--green:#3C7A4E;--red:#8a4744;--side:264px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);padding-left:var(--side);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .side{position:fixed;left:0;top:0;width:var(--side);height:100vh;background:var(--panel);
+    border-right:1px solid var(--line);padding:26px 18px;overflow-y:auto;z-index:55}
+  .brand{font-weight:800;color:var(--navy);font-size:15px;letter-spacing:-.01em}
+  .brand small{display:block;font-weight:600;color:var(--soft);font-size:11.5px;letter-spacing:.06em;margin-top:4px}
+  .tabs{margin-top:26px;display:flex;flex-direction:column;gap:4px}
+  .tabs button{display:flex;align-items:center;gap:11px;text-align:left;border:0;background:transparent;
+    color:var(--ink);font-size:14.5px;font-weight:700;padding:12px 13px;border-radius:11px;cursor:pointer;width:100%}
+  .tabs button .i{font-size:11px;color:var(--soft);font-weight:800;width:16px}
+  .tabs button:hover{background:#F4EFE4}
+  .tabs button.active{background:var(--navy);color:#fff}
+  .tabs button.active .i{color:#E7C887}
+  .legend{margin-top:24px;padding:0 6px;font-size:11.5px;color:var(--soft);line-height:1.8}
+  .legend b{color:var(--navy)}
+
+  main{max-width:820px;padding:58px 44px 96px}
+  .tab{display:none}
+  .tab.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800;margin:0 0 12px}
+  h1{font-size:30px;color:var(--navy);font-weight:800;margin:0 0 8px;letter-spacing:-.01em;line-height:1.12}
+  .lede{font-size:17px;color:var(--soft);margin:0 0 28px;max-width:680px}
+  h2{font-size:18px;color:var(--navy);font-weight:800;margin:34px 0 12px}
+  .gh{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:800;margin:26px 0 10px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}
+  .card h3{margin:0 0 8px;font-size:16px;color:var(--navy);line-height:1.3}
+  .card p{margin:7px 0;font-size:14px;color:var(--soft)}
+  .card p b{color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .kbig{font-size:23px;font-weight:800;color:var(--navy);line-height:1}
+  .ksub{font-size:12.5px;color:var(--soft);margin-top:5px}
+
+  .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--navy);color:#fff;font-size:13px;font-weight:800;margin-right:10px;vertical-align:middle}
+  .num.g{background:var(--gold)}
+  .num.bk{background:#B7AE99}
+
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;margin:2px 4px 2px 0;vertical-align:middle}
+  .t-kk-y{background:#E4F0E6;color:#2f6640}
+  .t-kk-m{background:#FBF1DE;color:#7a5a1d}
+  .t-kk-n{background:#F1EEE9;color:#7a7264}
+  .t-price{background:#EAEEF5;color:#2b3f5e}
+  .t-coach{background:#F3ECF7;color:#5a3b73}
+  .meta{font-size:12.5px;color:var(--soft);margin-top:6px}
+
+  .rec{background:var(--navy);color:#E7EDF6;border-radius:14px;padding:18px 22px;margin:16px 0}
+  .rec b{color:#fff}
+  .rec.green{background:var(--green);color:#EFF6F0}
+  .warn{background:#FBF1F0;border:1px solid #EBD2CF;border-radius:12px;padding:14px 18px;font-size:13.5px;color:var(--red);margin:16px 0}
+  .warn b{color:#6f3633}
+  .note{background:#F1F6F1;border:1px solid #CFE3D2;border-radius:12px;padding:13px 16px;font-size:13.5px;color:#3C5e46;margin:14px 0}
+  .note b{color:#2f6640}
+  .cream{background:#FBF7EE;border:1px dashed #E6D8B6;border-radius:11px;padding:13px 16px;font-size:13.5px;color:var(--soft);margin:14px 0}
+
+  .step{display:flex;gap:13px;align-items:flex-start;margin:9px 0}
+  .step .s{flex:0 0 28px;height:28px;border-radius:50%;background:#EFEADC;color:var(--navy);font-weight:800;
+    font-size:13px;display:flex;align-items:center;justify-content:center}
+  .step .tx{font-size:14px;color:var(--ink)}
+  .step .tx b{color:var(--navy)}
+  .step .tx span{color:var(--soft)}
+
+  ul.src{list-style:none;padding:0;margin:8px 0}
+  ul.src li{font-size:13px;color:var(--soft);padding:5px 0;border-bottom:1px solid var(--line)}
+  ul.src li b{color:var(--navy)}
+
+  #navToggle{position:fixed;top:12px;left:12px;z-index:60;display:none;background:var(--navy);color:#fff;
+    border:0;border-radius:10px;width:44px;height:44px;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(19,36,63,.18)}
+  .ctr-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:6px 0 16px;flex-wrap:wrap}
+  .copybtn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 17px;font-weight:700;font-size:13px;cursor:pointer}
+  .copybtn:hover{background:#1d3252}
+  .contract{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 34px;font-size:13.5px;line-height:1.72}
+  .contract .ttl{font-size:17px;font-weight:800;color:var(--navy);margin:0 0 2px}
+  .contract h3{font-size:13.5px;color:var(--navy);margin:22px 0 7px;letter-spacing:.02em;font-weight:800}
+  .contract p{margin:7px 0;color:var(--ink)}
+  .contract .muted{color:var(--soft);font-size:12.5px}
+  .contract .blank{background:#FBF3DD;border-bottom:1.5px solid var(--gold);padding:0 5px;color:#7a5a1d;font-weight:700;border-radius:2px}
+  .contract .opt{margin:4px 0;padding-left:4px}
+  @media(max-width:880px){
+    body{padding-left:0}
+    #navToggle{display:block}
+    .side{transform:translateX(-100%);transition:transform .25s ease}
+    .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(10,16,28,.45)}
+    main{padding:64px 22px 80px}
+    .grid2,.grid3{grid-template-columns:1fr}
+  }
+  @media print{ .side,#navToggle{display:none} body{padding-left:0} .tab{display:block!important} }
+</style>
+</head>
+<body>
+
+<button id="navToggle" aria-label="Menu">&#9776;</button>
+
+<aside class="side">
+  <div class="brand">Hey Coach Production<small>KURSE · RESEARCH &amp; PLAN · 11 JUNI 2026</small></div>
+  <nav class="tabs">
+    <button data-tab="overview"><span class="i">01</span>Übersicht</button>
+    <button data-tab="physio"><span class="i">02</span>Elsa · Physio</button>
+    <button data-tab="kampf"><span class="i">03</span>Kampfsport</button>
+    <button data-tab="kk"><span class="i">04</span>Krankenkasse</button>
+    <button data-tab="vertrag"><span class="i">05</span>Vertrag</button>
+    <button data-tab="sources"><span class="i">06</span>Quellen</button>
+  </nav>
+  <div class="legend">
+    <b>KK-Tags:</b><br>
+    <span class="tag t-kk-y">KK likely</span> gut erstattbar<br>
+    <span class="tag t-kk-m">KK maybe</span> mit 8-Wo-Version<br>
+    <span class="tag t-kk-n">KK nein</span> Direktverkauf
+  </div>
+</aside>
+
+<main>
+
+  <!-- ===== TAB 1 — ÜBERSICHT ===== -->
+  <section class="tab" id="tab-overview">
+    <p class="eyebrow">8 neue Kurse — demand-backed</p>
+    <h1>Kurse — Research &amp; Plan</h1>
+    <p class="lede">Nach dem Nils-Meeting steht das Geschäftsmodell. Jetzt: Produktion. Hier sind die 8 neuen Kurse, je nach realer DACH-Nachfrage gewählt (mit Quellen), plus die Krankenkasse-Frage für Elsa konkret beantwortet.</p>
+
+    <div class="rec"><b>Das Modell (bestätigt).</b> Wir <b>besitzen &amp; verkaufen</b> die Kurse als eigenes Produkt — kein Content-Einkauf, kein Abo. Kämpfer werden per <b>Revenue-Share (Variante B: 0 vorab + 30–40%)</b> bezahlt; Pauschale nur als Ausnahme. <b>Auszahlung quartalsweise pro Projekt.</b> Premium-Aufschlag dort, wo ein echter Champion/Glory-Kämpfer unterrichtet — das ist unser einziger nicht kopierbarer Vorteil.</div>
+
+    <h2>Die 8 Kurse auf einen Blick</h2>
+    <div class="gh">Elsa · Physiotherapie — 3 × ~2 Std (Premium-Direktverkauf)</div>
+    <div class="card"><p style="margin:0;color:var(--ink)">
+      <b>1 · Nacken frei / „Handynacken"</b> <span class="tag t-kk-m">KK maybe</span><br>
+      <b>2 · „Aufrecht durch den Tag" — Haltung</b> <span class="tag t-kk-m">KK maybe</span> &nbsp;<span style="color:var(--green);font-weight:700">✓ deine Hypothese bestätigt</span><br>
+      <b>3 · „Büro-Rücken / Vielsitzer"</b> <span class="tag t-kk-y">KK likely</span><br>
+      <span class="meta">Backup: Stress/Entspannung (2. Handlungsfeld) · Beweglichkeit ab 40</span>
+    </p></div>
+
+    <div class="gh">Kampfsport — 5 × ~4 Std (komplex, mehrteilig)</div>
+    <div class="card"><p style="margin:0;color:var(--ink)">
+      <b>1 · Kickboxen von Null</b> (Anfänger) <span class="tag t-price">€99 · vorhanden</span><br>
+      <b>2 · Wettkampfvorbereitung / Fight Camp</b> <span class="tag t-price">€129+</span> <span class="tag t-coach">Valentin · Marlon · Mohsen/Jana</span><br>
+      <b>3 · Mentale Stärke</b> (Wettkampfangst, Fokus)<br>
+      <b>4 · Athletik &amp; Krafttraining für Kampfsportler</b> <span class="tag t-kk-m">KK crossover</span><br>
+      <b>5 · Selbstverteidigung &amp; Selbstbewusstsein für Frauen</b> <span class="tag t-coach">Jana (ISKA WM)</span>
+    </p></div>
+
+    <h2>Produktionslogik</h2>
+    <div class="grid2">
+      <div class="card"><div class="kbig">1 Drehtag</div><div class="ksub">Alle 3 Elsa-Kurse aus einem gemeinsamen Übungspool — ein Bewegungs-Handlungsfeld, eine ZPP-Qualifikation.</div></div>
+      <div class="card"><div class="kbig">Material 1× drehen</div><div class="ksub">Kampfsport: Ernährung / Sparring / Footwork einmal filmen → in mehrere Kurse schneiden. 5 Kurse ≠ 5 Drehs.</div></div>
+      <div class="card"><div class="kbig">Batch, kein Kalender</div><div class="ksub">Mit Kämpfern pro Besuch tief filmen — keinen Quartals-Drehplan zusagen. Nächster Dreh wird durch Zahlen ausgelöst (Affiliate-Umsatz), nicht durch den Kalender.</div></div>
+      <div class="card"><div class="kbig">Premium = Champion</div><div class="ksub">Fight Camp &amp; Frauen-SV verkaufen sich teurer und sind nicht kopierbar, weil ein echter Champion unterrichtet.</div></div>
+    </div>
+
+    <div class="cream"><b>Methode:</b> Zwei parallele DACH-Recherchen (deutsche Suche; gutefrage.net, RKI/Statista/AOK, Foren, YouTube, bestehende Kurse/Apps). Jeder Kurs nach realer Nachfrage gewählt, nicht nach Annahme. Quellen im letzten Tab.</div>
+  </section>
+
+  <!-- ===== TAB 2 — PHYSIO ===== -->
+  <section class="tab" id="tab-physio">
+    <p class="eyebrow">Elsa Durieux · staatl. anerkannte Physiotherapeutin</p>
+    <h1>Elsa · Physio-Kurse</h1>
+    <p class="lede">3 Hauptthemen + 2 Backups, gewählt nach harter DACH-Nachfrage. Format ~2 Std = Premium-Direktverkauf (Gesicht &amp; Expertise von Elsa). Für KK-Erstattung siehe Tab 04 — dort die 8-Wochen-Logik.</p>
+
+    <div class="note"><b>Vorhandenes Asset:</b> „11 Tage Rücken Fit" (€49, 12 Videos, 20–30 Min/Tag) ist bereits live. Das mehrteilige Tagesformat ist die beste Vorlage für eine spätere ZPP-Version (näher an „8 Einheiten" als ein einzelner 2-Std-Kurs).</div>
+
+    <div class="gh">3 Hauptkurse</div>
+
+    <div class="card">
+      <h3><span class="num">1</span>„Nacken frei" — Verspannungen lösen / Handynacken <span class="tag t-kk-m">KK maybe</span></h3>
+      <p><b>Schmerz &amp; Persona:</b> Lena, 34, Homeoffice, 8 Std am Laptop + Handy. Abends verspannte Schultern, ziehender Schmerz am Hinterkopf, manchmal Spannungskopfschmerz. Nicht krank — aber täglich.</p>
+      <p><b>Nachfrage:</b> <b>45,7% 12-Monats-Prävalenz</b> Nackenschmerzen (RKI BURDEN 2020); 23,9% Schulter-Nacken-Verspannung = zweithäufigste Klage. „Handynacken/Tech Neck" wachsender Trend bei jungen Leuten (bei 45°-Kopfneigung &gt;20 kg Last auf den Nacken).</p>
+      <p><b>Warum 2-Std-Kurs:</b> Enge, akute, tägliche Schmerzursache (Handy/Monitor) → ideal fokussiert. Spürbares Ergebnis schon nach der ersten Einheit = hohe Zufriedenheit, Mundpropaganda. Bester „erster Kauf", trifft IG/TikTok-Publikum.</p>
+      <p class="meta">Versprechen (compliant): „Du lernst, wie Verspannungen im Nacken entstehen und wie du ihnen mit einfachen Übungen im Alltag vorbeugst — erklärt von einer staatlich anerkannten Physiotherapeutin."</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>„Aufrecht durch den Tag" — Körperhaltung <span class="tag t-kk-m">KK maybe</span> <span style="color:var(--green);font-size:13px;font-weight:700">✓ Hypothese bestätigt</span></h3>
+      <p><b>Schmerz &amp; Persona:</b> Markus, 41, IT. Sieht sein Spiegelbild im Schaufenster → „wann bin ich so eingesunken?". Rundrücken, Schultern vorn, fühlt sich älter/müder. Treiber ist <b>Aussehen + Selbstgefühl + Angst „bleibt das so?"</b> — emotional, nicht nur körperlich → verkauft stark.</p>
+      <p><b>Nachfrage:</b> Evergreen-Suchen „Körperhaltung verbessern", „Rundrücken". Amazon-Signal: GU-Bücher zu Haltung/Faszien dauernd neu aufgelegt; eigene „Haltungscoach"-Geschäfte existieren = zahlender Markt.</p>
+      <p><b>Warum 2-Std-Kurs:</b> Haltung ist die „Wurzel", die Nacken/Schulter/Rücken zu einer Story verbindet → idealer Flaggschiff-Schirm. Aufbau: Haltungsschulung → Dehnen (vorne verkürzt) → Kräftigen (Aufrichter).</p>
+      <p class="meta">Versprechen: „Du erkennst deine Haltungsgewohnheiten und lernst gezielte Übungen, um dich im Alltag wieder aufzurichten — Prävention &amp; Training, kein Heilversprechen."</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>„Büro-Rücken / Vielsitzer" — unterer Rücken <span class="tag t-kk-y">KK likely</span></h3>
+      <p><b>Schmerz &amp; Persona:</b> Sabine, 47, Buchhaltung, sitzt 9 Std. Abends zieht der untere Rücken, morgens „wie Holz". Angst „der Rücken geht ganz kaputt". YouTube ohne Struktur abgebrochen.</p>
+      <p><b>Nachfrage:</b> <b>Volkskrankheit Nr. 1</b>, ~⅓ der Erwachsenen, 11,6 Mrd € Kosten (Rückenleiden, 2020). Größter Schmerz-Pool in DACH. Klarer Trigger (Büro/Sitzen) + verständlicher „Hüftbeuger → Becken → Hohlkreuz"-Mechanismus.</p>
+      <p><b>Warum 2-Std-Kurs (mit Vorsicht):</b> Größter Markt, aber auch <b>höchste Konkurrenz</b> (Liebscher &amp; Bracht, dutzende „Rückenfit"). Differenzierung Pflicht: nicht „Rücken allgemein", sondern <b>„Vielsitzer/Büro"</b> mit Hüftbeuger-Becken-Fokus.</p>
+      <p class="meta">Versprechen: „Du lernst, wie du deinen Rücken trotz Sitzalltag stärkst und Beschwerden vorbeugst — alltagstaugliche Übungen, von einer staatlich anerkannten Physiotherapeutin." &nbsp;·&nbsp; <b>Bester Kandidat für die 8-Wochen-ZPP-Version.</b></p>
+    </div>
+
+    <div class="gh">2 Backups</div>
+    <div class="grid2">
+      <div class="card"><h3 style="font-size:15px"><span class="num bk">B1</span>Stress / Entspannung <span class="tag t-kk-y">KK likely</span></h3>
+        <p><b>Anderes Handlungsfeld (Stress)</b> → Kunde kann 2 Kurse/Jahr erstatten (1 pro Feld). ~⅔ der Gestressten haben Nacken-/Rückenverspannung. Aber: Entspannung/PMR braucht ggf. Zusatz-Qualifikation — vor Zusage prüfen, ob Elsas Profil das Stress-Feld abdeckt.</p>
+      </div>
+      <div class="card"><h3 style="font-size:15px"><span class="num bk">B2</span>Beweglichkeit ab 40 <span class="tag t-kk-n">KK maybe/nein</span></h3>
+        <p>Wachsende Nachfrage (SPIEGEL-Bestseller #1 zum Thema = Zahlungsbereitschaft). Starker Treiber „beweglich bleiben". „Allgemeine Beweglichkeit" ist aber schwerer unter ein ZPP-Prinzip zu packen → eher Direktverkauf / ältere Zielgruppe.</p>
+      </div>
+    </div>
+
+    <div class="warn"><b>⚠️ Compliance — Lehre aus der Konkurrenz.</b> Liebscher &amp; Bracht wurden mehrfach von der Verbraucherzentrale verklagt (Heilversprechen) und mussten &gt;100 Videos löschen. Für eine GmbH mit diplomierter Physiotherapeutin ist das ein akutes Abmahn-Risiko. <b>Nur</b> Prävention / Training / Aufklärung — keine „heilt / therapiert / lindert garantiert".<br><br>👉 <b>Konkret prüfen:</b> die Live-Copy „In 11 Tagen chronische Rückenschmerzen <i>loswerden</i>" ist genau so ein Ergebnis-/Heilversprechen — vor dem Skalieren in Präventionssprache umformulieren („vorbeugen / Beschwerden reduzieren / lernen").</div>
+
+    <div class="rec green"><b>Wenn genau 3:</b> Nacken + Haltung + Büro-Rücken. Eine Linie, nicht drei Zufallskurse — Haltung = Schirm, Nacken = akuter Einstieg, Rücken = Volumen + KK. Cross-Sell als Bundle „Aufrecht &amp; schmerzfrei".</div>
+  </section>
+
+  <!-- ===== TAB 3 — KAMPFSPORT ===== -->
+  <section class="tab" id="tab-kampf">
+    <p class="eyebrow">5 komplexe Kurse · ~4 Std</p>
+    <h1>Kampfsport-Kurse</h1>
+    <p class="lede">Nach Nachfragestärke gereiht. Wettkampfvorbereitung bestätigt — der Bedarf zerfällt sogar in mehrere eigenständige Kurse. Premium dort, wo ein echter Champion unterrichtet.</p>
+
+    <div class="card">
+      <h3><span class="num g">1</span>Kickboxen von Null — kompletter Einstieg <span class="tag t-price">€99 · vorhanden</span></h3>
+      <p><b>Query/Persona:</b> „Wie fange ich an? Was lerne ich zuerst?" — Anfänger 18–40, will zuhause/ohne Studio starten. Breitester Bedarf von allen Themen, oberer Funnel.</p>
+      <p><b>Nachfrage:</b> Ganze Konkurrenz-Ökonomie monetisiert genau das — Pyranha-MMA <b>39 €/Monat o. 399 €/Jahr</b>, Strikefit (100+ Lektionen), KickboxEliteclub, FitBoxer. So viele bezahlte Kurse = bewiesene Zahlungsbereitschaft.</p>
+      <p><b>Module:</b> Grundstellung &amp; Beinarbeit → Schlagtechniken → Kicks → Pratzen/Sandsack zuhause → Aufwärmen/Mobility → erster Sparring-Einstieg. <b>Coach:</b> Marlon + Team.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num g">2</span>Wettkampfvorbereitung / Fight Camp <span class="tag t-price">€129+</span> <span class="tag t-coach">Valentin · Marlon · Mohsen/Jana</span></h3>
+      <p><b>Query/Persona:</b> ambitionierter Amateur/Semi-Profi (1–3 J. Erfahrung) vor dem ersten/frühen Kampf. Dutzende gutefrage-Threads: „Vorbereitung Kickboxen Wettkampf", „Erster K1-Kampf".</p>
+      <p><b>Nachfrage:</b> Gewicht machen ist akuter, riskanter Painpoint — <b>~80% machen Weight Reduction, bis 34% dehydriert</b> im Kampf; ganze Warn-Artikel (Landessportbund, Phantom Athletics). Mentale Vorbereitung hat eine eigene Coach-Industrie.</p>
+      <p><b>Module:</b> Fight-Camp-Periodisierung → Ernährung im Camp → sicher Gewicht machen → Mentaltraining/Nervenkontrolle → Schlaf &amp; Regeneration. <b>Moat:</b> Valentin (Glory) zeigt ein echtes Camp von innen — das kann kein DACH-Onlinekurs. Höchster Preis.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num g">3</span>Mentale Stärke — Wettkampfangst, Nervosität, Fokus</h3>
+      <p><b>Query/Persona:</b> „Was tun gegen Nervosität vor dem Wettkampf?", „Angst vor Sparring". Jeder Wettkämpfer + Anfänger mit Sparringsangst. Emotional, akut.</p>
+      <p><b>Nachfrage:</b> viele gutefrage-Threads exakt in dieser Formulierung; eine ganze bezahlte Sportmentaltrainer-Industrie (Heimsoeth, MentalHouse) = monetisiert.</p>
+      <p><b>Module:</b> Visualisierung → Atem/PME → Wettkampfrituale → Umgang mit Angst vor Schlägen → Fokus im Ring → Notfallplan. <b>Angle:</b> von echten Kämpfern (Knau/Mohsen/Jana), nicht vom Theorie-Psychologen → klare Abgrenzung.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num g">4</span>Athletik &amp; Krafttraining für Kampfsportler <span class="tag t-kk-m">KK crossover</span></h3>
+      <p><b>Query/Persona:</b> trainierender Kämpfer jeden Levels, will stärker/schneller/ausdauernder werden, weiß nicht, wie er Kraft + Technik kombiniert. „Krafttraining für Kampfsportler", „explosiver werden".</p>
+      <p><b>Nachfrage:</b> riesiger Content-/Produktmarkt (Fachbuch, PDF-Pläne, YouTube, Strikefit/Fightstop). Evergreen.</p>
+      <p><b>Module:</b> Maximalkraft → Explosivität → Core → Kondition/Energiesysteme → Periodisierung → Mobility. <b>KK-Brücke:</b> Conditioning ohne Kampfkontakt lässt sich leichter als Bewegungs-Präventionskurs zertifizieren (Erstattung) — siehe Tab 04. <b>Coach:</b> Marlon + ExitAsia.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num g">5</span>Selbstverteidigung &amp; Selbstbewusstsein für Frauen <span class="tag t-coach">Jana (ISKA WM)</span></h3>
+      <p><b>Query/Persona:</b> Frau 25–45, keine Sportlerin: will (a) Sicherheit im Alltag, (b) Fitness/Abnehmen, (c) Selbstbewusstsein. Geht oft nicht ins „Männer-Kampfstudio" → online senkt die Hürde.</p>
+      <p><b>Nachfrage:</b> wachsender sozialer Treiber + offizielle Statistik (BMI: Gewalt gegen Frauen auf Rekordniveau). Frauenkickboxen als „beliebtestes Fitness-Programm", ~800 kcal/Std. Bezahlte Online-Produkte existieren bereits.</p>
+      <p><b>Module:</b> Gefahren erkennen/Prävention → Befreiungstechniken → effektive Schläge/Tritte → Bodenlage → Fitness-Kickboxen → mentale Selbstbehauptung. <b>Asset:</b> Jana (ISKA-Weltmeisterin) — eine Champion-Frau lehrt Frauen. Größter neuer Markt + §20-Angle.</p>
+    </div>
+
+    <div class="rec"><b>Strategischer Kern.</b> Unser einziger nicht-kopierbarer Vorteil sind <b>echte aktive Kämpfer (Knau/Mohsen/Jana)</b>. Konkurrenten (Pyranha, Strikefit) verkaufen Technik von anonymen Trainern. Darum tragen #2 (Fight Camp) und #5 (Frauen) die Premium-Preise und den Aufschlag.</div>
+
+    <div class="cream"><b>Nicht in die Top-5 (warum):</b> Sparring-lernen &amp; Footwork → besser als <b>Module</b> in #1/#3, zu eng für einen 4-Std-Kurs. Verletzungsprävention → guter §20-Kandidat, aber <b>kannibalisiert Elsas Rücken-Kurs</b> → lieber Modul. Ernährung für Kämpfer → stark, aber als <b>Modul in #2</b> (an Weight-Cut gekoppelt) wertvoller.</div>
+  </section>
+
+  <!-- ===== TAB 4 — KRANKENKASSE ===== -->
+  <section class="tab" id="tab-kk">
+    <p class="eyebrow">Die Frage: geht KK-Erstattung für Elsa?</p>
+    <h1>Krankenkasse für Elsa</h1>
+    <p class="lede">Kurze Antwort: <b>Ja, der Weg ist real</b> — und für Elsa sogar sauberer als für die Kampfsport-Schiene. Eine staatlich anerkannte Physiotherapeutin ist eine akzeptierte Grundqualifikation für §20-Bewegungskurse. Hier die Bedingungen, was wir konkret tun können, und die Stolpersteine.</p>
+
+    <div class="rec green"><b>Antwort.</b> Eine <b>staatlich anerkannte Physiotherapeutin</b> erfüllt die Anbieter-/Kursleitungs-Grundqualifikation für das Handlungsfeld <b>Bewegung</b> (Rücken/Haltung/Nacken). Wir können <b>einen Flaggschiff-Kurs als ZPP-zertifizierten 8-Wochen-Bewegungskurs</b> bauen → Kasse erstattet 80–100% (75–150 € pro Kurs, online wie Präsenz, bis 300 €/Jahr). Die 2-Std-Kurse bleiben Premium-Direktverkauf und führen als Einstieg in die zertifizierte Version.</div>
+
+    <h2>1 · Qualifikation — was bei Elsa zu tun ist</h2>
+    <div class="card">
+      <p><b>Grundsatz:</b> Voraussetzung ist ein staatlich anerkannter, einschlägiger Berufsabschluss + Nachweis der Mindeststandards. Physiotherapie ist einschlägig. ✅</p>
+      <p><b>Der Haken (lösbar):</b> Die Physio-Ausbildung (Prüfungsverordnung 1994) erfüllt die ZPP-Mindeststandards <b>nur teilweise</b>. Die Lücke schließt eine <b>unterschriebene Ergänzung</b> zum Berufszeugnis — entweder belegt sie die fehlenden Kompetenzfelder, oder sie bestätigt eine Ausbildung nach dem <b>PHYSIO-Deutschland-Curriculum</b>. ZPP stellt dafür eine fertige „Ergänzung für Physiotherapeuten"-Vorlage bereit, die die Ausbildungsstätte unterschreibt.</p>
+      <p><b>Rückenwind 2025:</b> Seit 19.12.2024 neue Präventionsleitlinien — die nötige Ausbildungsdauer für Präventionsprinzip 2 (Vorbeugung spezieller Risiken, z. B. Rücken) wurde <b>von 2 Jahren auf 1 Jahr</b> gesenkt.</p>
+      <p class="meta">→ To-do: Elsas Abschlusszeugnis + die ZPP-Ergänzung (PHYSIO-Deutschland) besorgen/ausfüllen lassen. Das ist der Schlüssel-Nachweis.</p>
+    </div>
+
+    <h2>2 · Format — warum 2 Std allein nicht reicht</h2>
+    <div class="warn"><b>ZPP verlangt einen Kurs, kein Einzelvideo.</b> Bewegungs-Präventionskurse laufen typischerweise über <b>~8 Einheiten / mehrere Wochen</b>. Ein einzelner 2-Std-Kurs wird als eigenständiger erstattungsfähiger Kurs <b>nicht</b> zertifiziert. Bei Online-Kursen müssen außerdem <b>100% der Einheiten</b> abgeschlossen werden, damit die Kasse zahlt.</div>
+    <div class="note"><b>Gute Nachricht:</b> „11 Tage Rücken Fit" (12 Videos, tägliche Einheiten) ist bereits ein mehrteiliges Programm — die richtige Vorlage, um daraus eine ZPP-konforme 8-Wochen-Struktur zu bauen (wöchentliche Einheiten, klarer didaktischer Aufbau).</div>
+
+    <h2>3 · Was wir konkret unter KK machen können</h2>
+    <div class="step"><div class="s">A</div><div class="tx"><b>Einen Flaggschiff-Bewegungskurs zertifizieren.</b> <span>Bester Kandidat: <b>Rücken (Büro-Rücken)</b> — am stärksten erstattbare ZPP-Kategorie. Als 8-Wochen-Version aufbauen → ZPP-Zertifikat → Kasse erstattet 80–100%.</span></div></div>
+    <div class="step"><div class="s">B</div><div class="tx"><b>2-Std-Kurse als Premium + Funnel.</b> <span>Nacken/Haltung direkt verkaufen (Elsas Gesicht/Expertise) und als Einstieg in die zertifizierte 8-Wochen-Version hochverkaufen.</span></div></div>
+    <div class="step"><div class="s">C</div><div class="tx"><b>Zweites Handlungsfeld (Stress) — optional.</b> <span>Ein Entspannungs-/Stresskurs wäre ein 2. Feld → Kunde kann 2 Kurse/Jahr erstatten. <b>Aber</b> dafür ggf. Zusatz-Qualifikation (PMR/Entspannung) nötig — vor Zusage prüfen.</span></div></div>
+    <div class="step"><div class="s">D</div><div class="tx"><b>Athletik-Kurs (Kampfsport) als KK-Brücke.</b> <span>Conditioning ohne Kampfkontakt lässt sich als Bewegungs-Prävention zertifizieren — verbindet die Kampfsport-Schiene mit dem Erstattungsmarkt.</span></div></div>
+
+    <h2>4 · Der Weg (Schritte)</h2>
+    <div class="step"><div class="s">1</div><div class="tx"><b>Kurskonzept schreiben</b> <span>— 8 Einheiten, Lernziele, didaktischer Aufbau (Bewegung, Prinzip 2 „Rücken").</span></div></div>
+    <div class="step"><div class="s">2</div><div class="tx"><b>Elsas Qualifikation nachweisen</b> <span>— Berufszeugnis + ZPP-Ergänzung (PHYSIO-Deutschland), von der Ausbildungsstätte unterschrieben.</span></div></div>
+    <div class="step"><div class="s">3</div><div class="tx"><b>Bei der ZPP einreichen</b> <span>— Konzept + Qualifikation + Online-Format-Nachweis über das ZPP-Portal.</span></div></div>
+    <div class="step"><div class="s">4</div><div class="tx"><b>Prüfung 6–12 Wochen</b> <span>— nach Zertifikat ist der Kurs gelistet; Mitglieder reichen ein und bekommen 80–100% erstattet.</span></div></div>
+
+    <div class="rec"><b>Wichtig — Elsas Vorteil gegenüber der Kampfsport-Schiene.</b> Für „Fitness mit Kampfsportelementen" braucht es Umwege (ärztliche Stellungnahme, fachliche Leitung Dr. Weerda). <b>Bei Elsa nicht</b> — Physiotherapeutin ist die Lehrbuch-Qualifikation für Bewegung. Darum ist der KK-Weg hier schneller und sicherer. Das ist ein starkes Argument, einen Physio-Kurs als ersten zertifizierten KK-Kurs zu nehmen.</div>
+
+    <div class="warn"><b>2 Stolpersteine:</b> ① Nur Prävention, keine Heilversprechen (Verbraucherzentrale-Risiko, s. Tab 02). ② Online = 100% der Einheiten müssen absolviert werden, damit erstattet wird — Plattform/Tracking muss das abbilden.</div>
+
+    <h2>5 · Kurs-Anforderungen der Krankenkasse (ZPP §20) — Checkliste</h2>
+    <p style="color:var(--soft);font-size:14.5px;margin:0 0 12px">Damit die Kasse erstattet, muss der Kurs nach dem GKV-Leitfaden Prävention von der ZPP zertifiziert sein. Das sind die Punkte, die der Kurs — und das schriftliche Kurskonzept — erfüllen müssen.</p>
+
+    <div class="rec"><b>Welcher Kurs.</b> Flaggschiff = <b>„Büro-Rücken / Vielsitzer" als 8-Wochen-Version</b> · Handlungsfeld <b>Bewegung</b>, Präventionsprinzip 2 „Vorbeugung &amp; Reduzierung von Rückenbeschwerden". Basis: das vorhandene mehrteilige „11 Tage Rücken Fit" zu wöchentlichen Einheiten umbauen.</div>
+
+    <div class="gh">A · Format &amp; Umfang</div>
+    <div class="card">
+      <p><b>8–12 Kurseinheiten</b>, je <b>45–90 Minuten</b>, 1–2× pro Woche (≈ 6–12 Wochen). Ein einzelner 2-Std-Kurs reicht <b>nicht</b>.</p>
+      <p>Jede Einheit klar gegliedert: <b>Einstieg → Hauptteil → Abschluss</b>, mit Zeit- &amp; Inhaltsschwerpunkt (Stundenverlaufsplan / „Stundenbild").</p>
+      <p><b>Online:</b> vollständig absolvierbar; für die Erstattung müssen <b>100% der Einheiten</b> abgeschlossen werden (Präsenz: ≥80%) — die Plattform muss den Abschluss nachweisen/tracken.</p>
+    </div>
+
+    <div class="gh">B · Was das schriftliche Kurskonzept enthalten muss</div>
+    <div class="card"><p style="margin:0;color:var(--ink)">
+      &#9744; <b>Zielgruppe</b> klar definiert (z. B. „Erwachsene mit sitzender Tätigkeit, ohne akute Beschwerden")<br>
+      &#9744; <b>Ausschlusskriterien</b> — wer NICHT teilnehmen darf (akute Schmerzen/Erkrankungen, Kontraindikationen, Schwangerschaft etc.)<br>
+      &#9744; <b>Lernziele</b> je Einheit<br>
+      &#9744; <b>Stundenverlaufspläne für ALLE Einheiten</b> (Inhalt, Methodik, Zeiten, Material)<br>
+      &#9744; <b>Teilnehmerunterlagen</b> (Handouts / Begleitmaterial) + Begleitmedien<br>
+      &#9744; <b>Evidenzbasierung</b> — wissenschaftlich fundiert, aktuelle Leitlinien/Literatur zitiert<br>
+      &#9744; <b>Evaluation</b> / Erfolgskontrolle
+    </p></div>
+
+    <div class="gh">C · Inhaltliche Pflicht — verhaltensbezogen, nicht nur „Workout"</div>
+    <div class="card">
+      <p>§20-Prävention soll <b>Verhalten &amp; Kompetenz</b> verändern, nicht nur Übungen abspulen. Pflichtbestandteile:</p>
+      <p style="color:var(--ink)">&#9744; <b>Wissensvermittlung</b> (warum entstehen Beschwerden) &nbsp; &#9744; <b>praktische Übungen</b> &nbsp; &#9744; <b>Alltagstransfer</b> (Übungen in den Tag integrieren) &nbsp; &#9744; <b>Selbstwirksamkeit &amp; Motivation</b> (dauerhafte Gewohnheit)</p>
+    </div>
+
+    <div class="gh">D · Kursleitung</div>
+    <div class="card"><p style="margin:0;color:var(--ink)">&#9744; <b>Qualifizierte Leitung</b> = Elsa (staatl. anerk. Physiotherapeutin) <b>+ ZPP-Ergänzung</b> (PHYSIO-Deutschland-Curriculum), von der Ausbildungsstätte unterschrieben — das ist der Qualifikationsnachweis (s. Punkt 1 oben).</p></div>
+
+    <div class="gh">E · Verbote (sonst keine Zertifizierung + Abmahn-Risiko)</div>
+    <div class="card"><p style="margin:0;color:var(--ink)">
+      &#9746; <b>Keine Heilversprechen</b> — Prävention, keine Therapie (nicht „heilt / loswerden")<br>
+      &#9746; <b>Keine Werbung / kein Produktverkauf im Kurs</b> (Neutralitätsgebot)<br>
+      &#9746; <b>Keine akut Kranken</b> als Zielgruppe — das wäre Heilmittel/Therapie, nicht §20
+    </p></div>
+
+    <div class="gh">F · Teilnehmer &amp; Erstattung</div>
+    <div class="card"><p style="margin:0;color:var(--ink)">&#9744; <b>Teilnahmebescheinigung</b> nach Abschluss (Teilnehmer reicht sie bei der Kasse ein) &nbsp; &#9744; Erstattung <b>75–100%</b> (75–150 €/Kurs) &nbsp; &#9744; <b>bis 2 Kurse/Jahr</b> (i. d. R. 1 pro Handlungsfeld) &nbsp; &#9744; Online wird wie Präsenz erstattet</p></div>
+
+    <div class="note"><b>Quelle der Pflichtkriterien:</b> GKV-Leitfaden Prävention + „Kriterien zur Zertifizierung von Präventionskursangeboten" (Stand 2025/2026) + separate Kriterien für <b>digitale Angebote</b> (19.12.2024). Finale Prüfung durch die ZPP — vor Einreichung an den aktuellen Leitfaden-Stand angleichen.</div>
+  </section>
+
+  <!-- ===== TAB — VERTRAG ===== -->
+  <section class="tab" id="tab-vertrag">
+    <div class="ctr-head">
+      <div><p class="eyebrow" style="margin:0 0 4px">Zum Ausf&uuml;llen &amp; Unterschreiben</p><h1 style="font-size:24px">Vertrag</h1></div>
+      <button class="copybtn" id="copyBtn">Vertrag kopieren</button>
+    </div>
+    <p class="lede" style="margin-bottom:16px">Der Werkvertrag (Deutsch, verbindlich) &mdash; inkl. quartalsweiser Auszahlung &amp; Fighter-Add-On. Die <span style="background:#FBF3DD;border-bottom:1.5px solid var(--gold);padding:0 4px;color:#7a5a1d;font-weight:700;border-radius:2px">markierten</span> Felder ausf&uuml;llen. Vor Unterschrift anwaltlich pr&uuml;fen lassen.</p>
+    <div class="contract" id="contractDoc">
+      <p class="muted">Hey Coach Production GmbH · Kandelstr. 5, 79199 Kirchzarten · HRB 732729, AG Freiburg im Breisgau · USt-IdNr. DE452700631</p>
+      <p class="ttl">WERKVERTRAG</p>
+      <p class="muted" style="margin-top:0">Freie Mitarbeit — Trainerleistungen &amp; Inhaltsproduktion. Hinweis: Vor Unterzeichnung empfehlen wir die Prüfung durch einen Rechtsanwalt.</p>
+
+      <h3>PRÄAMBEL — GRUNDLAGE DER ZUSAMMENARBEIT</h3>
+      <p><b>Der Auftragnehmer leistet:</b> Fachwissen, Methodik &amp; vollständige Kursinhalte; Lehrplan, Technikkonzepte &amp; didaktischer Aufbau; fachliche Expertise &amp; sportliche Titel; Durchführung der Trainingsaufnahmen (ca. 1 Woche); Persönlichkeit &amp; Markenauftritt des Kurses.</p>
+      <p><b>Die Hey Coach Production GmbH leistet:</b> Konzeption, Produktion &amp; Postproduktion (min. 1 Monat); Kursplattform, Technologie &amp; CRM; gesamtes Marketing &amp; Werbebudget; laufende Buchhaltung, Steuer &amp; Compliance; Kundenservice &amp; Community-Management.</p>
+
+      <h3>VERTRAGSPARTEIEN</h3>
+      <p><b>Auftraggeber:</b> Hey Coach Production GmbH, vertreten durch den Geschäftsführer Nils Loton, Kandelstr. 5, 79199 Kirchzarten („Auftraggeber").</p>
+      <p><b>Auftragnehmer:</b> <span class="blank">Name, Vorname</span> · <span class="blank">Straße, Hausnummer</span> · <span class="blank">PLZ, Ort</span> („Auftragnehmer").</p>
+
+      <h3>§ 1 · VERTRAGSGEGENSTAND</h3>
+      <p>1. Der Auftragnehmer bringt sein fachliches Wissen, seine Methodik und seine Expertise als Grundlage des Kurses ein; der Auftraggeber übernimmt die strukturelle, technische und vermarktende Umsetzung. 2. Leistungen als freier Mitarbeiter: Einbringen von Fachwissen, Lehrplan, Methodik &amp; didaktischen Konzepten; Durchführung &amp; Aufzeichnung von Trainingseinheiten für Online-Kurse; Mitwirkung an Werbe- &amp; Marketingmaterialien (Foto, Video, Social Media); fachliche Beratung im Bereich <span class="blank">Fachbereich</span>. 3. Frei in Arbeitszeit &amp; -ort; kein Arbeitsverhältnis; keine Weisungen bzgl. Ort/Zeit/Art, sofern nicht für die Produktion zwingend erforderlich. 4. Aufträge werden einzeln vergeben; kein Anspruch auf weitere Aufträge.</p>
+
+      <h3>§ 2 · VERGÜTUNG</h3>
+      <p>1. Vergütung gemäß einer der folgenden Optionen (Zutreffendes ankreuzen):</p>
+      <p class="opt">&#9744; <b>OPTION A — Pauschal pro Drehtag:</b> <span class="blank">€ Betrag</span> (netto) pro Drehtag (ca. <span class="blank">Std.</span> Stunden).</p>
+      <p class="opt">&#9744; <b>OPTION B — Pauschal pro Kurs:</b> <span class="blank">€ Betrag</span> (netto) für die vollständige Mitwirkung am Online-Kurs „<span class="blank">Kursname</span>".</p>
+      <p class="opt">&#9744; <b>OPTION C — Revenue Share (nach Werbekosten):</b> Jahr 1–2: <span class="blank">%</span> | ab Jahr 3: <span class="blank">%</span> — jeweils vom bereinigten Nettoumsatz des Kurses „<span class="blank">Kursname</span>", quartalsweise abgerechnet.</p>
+      <p><b>Auszahlung quartalsweise, pro Projekt:</b> Die Vergütung wird je Projekt bzw. Kurs <b>quartalsweise abgerechnet und ausgezahlt</b> (bei Option C umsatzabhängig, bei den Pauschalen A/B nach Vereinbarung). Das Quartalsende dient beiden Parteien zugleich als fester Abstimmungstermin — Ergebnisse, Werbebudget und die nächsten Schritte werden gemeinsam besprochen.</p>
+      <p>2. <b>Formel Option C:</b> Nettoumsatz des Kurses (exkl. 19% MwSt., lt. GoHighLevel CRM) − gemeinsam beschlossene Werbekosten = bereinigter Nettoumsatz × vereinbarter Prozentsatz = Vergütung.</p>
+      <p>3. <b>Werbekosten = gemeinsame Entscheidung</b> (schriftlich, E-Mail genügt) zu Beginn jedes Quartals; nur das vereinbarte Budget wird abgezogen; nicht vereinbarte Zusatzausgaben trägt allein der Auftraggeber. 4. <b>Nie abgezogen</b> (stets zu Lasten des Auftraggebers): Zahlungsabwicklungsgebühren; Plattform-/Softwaregebühren; Produktion/Postproduktion; allgemeine Betriebskosten. 5. Bei bereinigtem Nettoumsatz ≤ 0 beträgt die Vergütung des Quartals € 0,00; keine Verlustbeteiligung; kein Übertrag.</p>
+      <p>6. <b>Quartalsabrechnung</b> bis zum 10. des Folgemonats (Umsatz brutto/netto, vereinbartes vs. tatsächliches Werbebudget mit Belegen, bereinigter Nettoumsatz &amp; Vergütung). 7. Der Auftragnehmer stellt binnen 5 Werktagen eine Rechnung gem. §14 UStG. 8. <b>Auditrecht:</b> einmal jährlich auf eigene Kosten; bei Abweichung &gt;5% zugunsten des Auftragnehmers trägt der Auftraggeber die Prüfkosten. 9. <b>Loyalitätsbonus:</b> ab dem 3. Jahr steigt der Revenue-Share-Satz automatisch auf den erhöhten Option-C-Satz. 10. Zahlbar binnen 14 Tagen nach ordnungsgemäßer Rechnung. 11. Der Auftragnehmer trägt seine steuerlichen Pflichten selbst (Einkommensteuer; USt. ab §19-Grenze). 12. Auslagen/Reisekosten nur bei vorheriger schriftlicher Vereinbarung.</p>
+
+      <h3>§ 3 · NUTZUNGSRECHTE &amp; URHEBERRECHT</h3>
+      <p>1. Der Auftragnehmer überträgt dem Auftraggeber sämtliche ausschließlichen, zeitlich/räumlich/inhaltlich unbeschränkten Nutzungsrechte an allen erstellten Werken — Video-/Tonaufnahmen, Fotos, Kursinhalte &amp; Curricula, Grafiken. 2. Inkl. Vervielfältigung &amp; Verbreitung; öffentliche Zugänglichmachung (Internet, Streaming, Social Media); Bearbeitung, Umgestaltung &amp; Übersetzung; Unterlizenzierung; Werbung; Archivierung. 3. Weltweit, zeitlich unbeschränkt, unwiderruflich; die Rechte verbleiben auch nach Vertragsende vollständig beim Auftraggeber. 4. Mit der Vergütung gem. §2 abgegolten; kein gesonderter Anspruch. 5. Der Auftragnehmer verzichtet auf Rückübertragung, soweit gesetzlich zulässig.</p>
+
+      <h3>§ 4 · PERSÖNLICHKEITSRECHTE (RECHT AM EIGENEN BILD)</h3>
+      <p>1. Der Auftragnehmer erteilt die unwiderrufliche Einwilligung, sein Bildnis, seinen Namen, seine sportlichen Titel &amp; Qualifikationen (z. B. „<span class="blank">Titel</span>") zu verwenden in: Kursplattform &amp; Community; Websites; Social Media; Werbematerialien (online/print); E-Mail-Marketing; Pressemitteilungen &amp; Medien. 2. Gilt auch nach Vertragsende für bereits erstellte Materialien fort. 3. Der Auftragnehmer kann verlangen, dass entwürdigende oder verfälschende Darstellungen unterlassen werden.</p>
+
+      <h3>§ 5 · GEHEIMHALTUNG</h3>
+      <p>1. Vertrauliche Behandlung aller Geschäfts- &amp; Betriebsgeheimnisse (Kurskonzepte &amp; Curricula, Kundendaten &amp; Umsatzzahlen, Marketing &amp; Preisstrukturen, interne Prozesse &amp; Technologien). 2. Besteht 3 Jahre über das Vertragsende hinaus. 3. Schadensersatz bei Verletzung.</p>
+
+      <h3>§ 6 · DATENSCHUTZ (DSGVO)</h3>
+      <p>Einhaltung der DSGVO; personenbezogene Daten nur zum Vertragszweck; nach Vertragsende löschen oder zurückgeben (sofern keine gesetzliche Aufbewahrungspflicht besteht).</p>
+
+      <h3>§ 7 · WETTBEWERBSVERBOT</h3>
+      <p>1. Während der Laufzeit: keine konkurrierenden Online-Kurse im Bereich <span class="blank">Fachbereich</span> auf eigene Rechnung oder für Dritte. 2. <b>Ausgenommen:</b> Offline-Trainertätigkeit (Studios, Vereine); Tätigkeit bei ExitAsia Gym, Kirchzarten; sonstige vorab schriftlich vereinbarte Ausnahmen. 3. Nachvertraglich: 6 Monate, für Online-Kurse im DACH-Raum.</p>
+
+      <h3>§ 8 · HAFTUNG</h3>
+      <p>Haftung für Vorsatz / grobe Fahrlässigkeit; Freistellung des Auftraggebers von Ansprüchen Dritter aus schuldhaften Rechtsverletzungen; Zusicherung, dass die Inhalte frei von Rechten Dritter sind.</p>
+
+      <h3>§ 9 · LAUFZEIT &amp; KÜNDIGUNG</h3>
+      <p>1. Beginn <span class="blank">TT.MM.JJJJ</span>, auf unbestimmte Zeit. 2. Ordentliche Kündigung mit 3 Monaten Frist zum Monatsende, schriftlich. 3. Außerordentliche Kündigung aus wichtigem Grund (§626 BGB) bleibt unberührt. 4. Bei Beendigung verbleiben alle Rechte gem. §3 unwiderruflich beim Auftraggeber (überlebt die Beendigung). 5. <b>Der Online-Kurs, alle Inhalte, die Kursmarke &amp; sämtliche damit verbundenen Einnahmen sind und bleiben vollständiges Eigentum der Hey Coach Production GmbH</b> — unabhängig vom Vertragsstatus; nach Vertragsende kein Anspruch des Auftragnehmers auf Kurs, Vermarktung oder künftige Umsätze; die GmbH darf ihn verkaufen, lizenzieren, überarbeiten oder vom Markt nehmen, ohne Information oder Zustimmung. 6. Bei Beendigung endet der Revenue-Share (Option C) mit dem letzten vollen Quartal vor Wirksamwerden; fällige Abrechnungen werden abgeschlossen.</p>
+      <p>7. <b>Unternehmensverkauf / Change of Control (Exit-Schutz):</b> bei Veräußerung/Übertragung/Verschmelzung der GmbH (oder wesentlicher Teile) an einen Dritten („Erwerber") — der Vertrag geht vollständig auf den Erwerber über; der Revenue-Share (Option C) ist für <b>mind. 24 Monate</b> ab Eigentumsübergang garantiert &amp; zu zahlen; der Auftraggeber informiert mind. 30 Tage vor Vollzug schriftlich; kein Sonderkündigungsrecht, solange die 24-Monats-Garantie eingehalten wird. 8. Dies dient beiden Seiten — der Auftragnehmer ist langfristig abgesichert; der Auftraggeber schafft dokumentierte Talent-Verhältnisse, die den Unternehmenswert beim Exit erhöhen.</p>
+
+      <h3>§ 10 · SCHEINSELBSTÄNDIGKEIT</h3>
+      <p>1. Der Auftragnehmer wird als freier Mitarbeiter tätig; es wird kein Arbeitsverhältnis begründet. 2. Er bestätigt: er ist für mehrere Auftraggeber tätig (oder berechtigt dazu); bestimmt selbst über Arbeitszeit &amp; -ort; trägt unternehmerisches Risiko; ist nicht dauerhaft in die Organisation des Auftraggebers eingegliedert. 3. Stellt eine Behörde ein Arbeitsverhältnis fest, passen beide Parteien den Vertrag unverzüglich an.</p>
+
+      <h3>§ 11 · SCHLUSSBESTIMMUNGEN</h3>
+      <p>Schriftform für Änderungen; salvatorische Klausel; es gilt deutsches Recht; ausschließlicher Gerichtsstand Freiburg im Breisgau; zwei gleichlautende Exemplare, je eines pro Partei.</p>
+
+      <h3>UNTERSCHRIFTEN</h3>
+      <p>Kirchzarten, den <span class="blank">Datum</span> — Hey Coach Production GmbH, vertreten durch Nils Loton, Geschäftsführer</p>
+      <p><span class="blank">Ort</span>, den <span class="blank">Datum</span> — <span class="blank">Name des Auftragnehmers</span>, <span class="blank">Funktion / Tätigkeit</span></p>
+      <p class="muted">Hey Coach Production GmbH · HRB 732729 · AG Freiburg · USt-IdNr. DE452700631</p>
+
+      <h3>FIGHTER ADD-ON (optional — für Glory-/Partnerschafts-Deals)</h3>
+      <p class="muted">Referenz-Sätze für Option C nach Tier — bei Bedarf in §2 Option C einsetzen:</p>
+      <p>Tier D (5–30K): <b>30%</b> · Tier C (30–100K): <b>35%</b> · Tier B (100–300K): <b>35%</b> · Tier A (300K+): <b>40%</b>. Live-Training-Abo: 35% an den Kämpfer.</p>
+      <p><b>§ Zusicherung Promotion-/Ligaverträge (Glory):</b> Der Kämpfer sichert zu, dass Erstellung &amp; Vermarktung des Kurses nicht gegen bestehende Verträge mit Promotern oder Ligen (z. B. GLORY, ONE) verstoßen, insbesondere bzgl. Bild-, Namens- &amp; Sponsoringrechten, und stellt den Auftraggeber von Ansprüchen Dritter frei.</p>
+    </div>
+  </section>
+
+  <!-- ===== TAB 5 — QUELLEN ===== -->
+  <section class="tab" id="tab-sources">
+    <p class="eyebrow">Belege · deutsche Quellen</p>
+    <h1>Quellen</h1>
+    <p class="lede">Auswahl der belastbarsten Quellen aus beiden Recherchen. Vor Veröffentlichung von Zahlen aus einer DE-Verbindung gegenprüfen.</p>
+
+    <div class="gh">Physio — Nachfrage &amp; Zahlen</div>
+    <ul class="src">
+      <li><b>RKI BURDEN 2020</b> — 45,7% 12-Monats-Prävalenz Nackenschmerz · <a href="https://www.rki.de/DE/Aktuelles/Publikationen/Journal-of-Health-Monitoring/GBEDownloadsJ/JoHM_S3_2021_Rueckenschmerz_Nackenschmerz.html">rki.de</a></li>
+      <li><b>Statista / AOK Gesundheitsatlas</b> — Rückenschmerz Volkskrankheit Nr. 1, ⅓ der Bevölkerung, 11,6 Mrd € · <a href="https://de.statista.com/themen/1364/rueckenschmerzen/">statista.com</a> · <a href="https://www.aok.de/pp/bv/pm/gesundheitsatlas-rueckenschmerz/">aok.de</a></li>
+      <li><b>Handynacken / Forward Head Posture</b> · <a href="https://orthomechanik.de/blogs/news/handynacken-forward-head-posture-tipps">orthomechanik.de</a></li>
+      <li><b>Liebscher &amp; Bracht</b> — 1,5 Mio Abos, &gt;200 Mio Views (Beleg für Video-Nachfrage) · <a href="https://www.tagesanzeiger.ch/er-hat-seinen-vater-zum-youtube-star-gemacht-522354175551">tagesanzeiger.ch</a></li>
+    </ul>
+
+    <div class="gh">Krankenkasse / ZPP §20</div>
+    <ul class="src">
+      <li><b>ZPP — Zentrale Prüfstelle Prävention</b> (Zertifizierung &amp; Kursleitung) · <a href="https://www.zentrale-pruefstelle-praevention.de/">zentrale-pruefstelle-praevention.de</a> · <a href="https://www.zentrale-pruefstelle-praevention.de/leistungen/qualifikationen-als-kursleitung-anerkennen-lassen/">Kursleitung anerkennen</a></li>
+      <li><b>Physiotherapeut-Qualifikation + Ergänzung (PHYSIO-Deutschland)</b>, neue Leitlinien 19.12.2024 (P2: 2 J → 1 J) · <a href="https://www.akademie-sport-gesundheit.de/faq/anerkennung-nach-paragraph-20-sgb-v.html">akademie-sport-gesundheit.de</a></li>
+      <li><b>Erstattung 80–100%, 75–150 €/Kurs, bis 300 €/Jahr, online wie Präsenz, 100% Einheiten</b> · <a href="https://praeventionskurse-suchen.de/">praeventionskurse-suchen.de</a> · <a href="https://www.online-physiotherapie.de/ratgeber/praeventionskurse/">online-physiotherapie.de</a></li>
+    </ul>
+
+    <div class="gh">Kampfsport — Nachfrage &amp; Konkurrenz</div>
+    <ul class="src">
+      <li><b>Gewicht machen / Weight Cut</b> — ~80% machen Reduktion, bis 34% dehydriert · <a href="https://www.sport-fuer-sachsen.de/fuer-mitglieder/vereinsberatung/ernaehrungstipps/water-loading-gewichtsreduktion-vor-wettkampf">sport-fuer-sachsen.de</a> · <a href="https://www.phantom-athletics.com/blogs/news/der-weight-cut-vor-dem-kampf">phantom-athletics.com</a></li>
+      <li><b>Wettkampf-Threads</b> · <a href="https://www.gutefrage.net/frage/vorbereitung-auf-kickboxen-wettkampf">gutefrage.net</a> &nbsp;·&nbsp; <b>Sparring-/Wettkampfangst</b> · <a href="https://www.gutefrage.net/frage/was-tun-gegen-nervositaet-vor-dem-wettkampf">gutefrage.net</a></li>
+      <li><b>Konkurrenz-Pricing</b> (Bedarf bewiesen) — Pyranha 39 €/Mo · <a href="https://www.pyranha-mma.de/jetzt-probetraining-buchen/kickboxen-lernen">pyranha-mma.de</a> · <a href="https://strikefit.de/kickboxen-online/">strikefit.de</a></li>
+      <li><b>Frauen — sozialer Treiber</b> — BMI: Gewalt gegen Frauen auf Rekordniveau · <a href="https://www.bmi.bund.de/SharedDocs/pressemitteilungen/DE/2025/11/StraftatengegenFrauen2024.html">bmi.bund.de</a></li>
+    </ul>
+
+    <div class="cream">Beide Vollberichte (mit allen Quellen, Personas &amp; Modul-Skizzen) liegen in der Session-Historie; bei Bedarf als separates Dokument exportierbar.</div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var KEY='hc-kurse-tab-0611';
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  var panels=[].slice.call(document.querySelectorAll('.tab'));
+  function show(name){
+    tabs.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab')===name); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id==='tab-'+name); });
+    try{ localStorage.setItem(KEY,name); }catch(e){}
+    document.querySelector('.side').classList.remove('open');
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-tab')); }); });
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  show(saved||'overview');
+  var cb=document.getElementById('copyBtn');
+  if(cb){ cb.addEventListener('click', function(){
+    var t=document.querySelector('#tab-vertrag .contract').innerText;
+    function flash(){ var o=cb.textContent; cb.textContent='Kopiert \u2713'; setTimeout(function(){ cb.textContent=o; },1500); }
+    function fb(txt,done){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done&&done(); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(flash,function(){fb(t,flash);}); } else { fb(t,flash); }
+  }); }
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.querySelector('.side').classList.toggle('open');
+  });
+})();
+</script>
+
+</body>
+</html>
